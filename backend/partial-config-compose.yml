@@ -2,7 +2,7 @@ services:
   redis_container: 
     image: redis:latest
     container_name: redis-container
-    restart: always
+    restart: unless-stopped
     ports:
       - "6379:6379"
 
@@ -13,7 +13,7 @@ services:
     volumes:
       - ./imageConfigs/mongo/init.sh:/etc/mongo/custom_init.sh
       - ./imageConfigs/mongo/createUser.js:/createUser.js
-    restart: always
+    restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: admin
@@ -35,7 +35,7 @@ services:
     volumes:
     - ./imageConfigs/rabbitMQ/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
     - ./imageConfigs/rabbitMQ/definitions.json:/etc/rabbitmq/definitions.json:ro
-    restart: always
+    restart: unless-stopped
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
@@ -52,7 +52,7 @@ services:
     container_name: keycloak-container
     volumes:
       - ./imageConfigs/keycloak/import:/opt/keycloak/data/import
-    restart: always
+    restart: unless-stopped
     environment:       
       KEYCLOAK_IMPORT: /opt/keycloak/data/import/realm-export.json
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -65,7 +65,7 @@ services:
   minio_container:
     image: quay.io/minio/aistor/minio:latest
     container_name: minio-container
-    restart: always
+    restart: unless-stopped
     volumes:
         - ./imageConfigs/minIO/minio.license:/minio.license:ro
     command: server /data --license /minio.license
