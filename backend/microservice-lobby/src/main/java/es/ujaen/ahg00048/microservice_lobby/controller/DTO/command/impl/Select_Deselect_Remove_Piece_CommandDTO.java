@@ -1,0 +1,20 @@
+package es.ujaen.ahg00048.microservice_lobby.controller.DTO.command.impl;
+
+import es.ujaen.ahg00048.microservice_lobby.controller.DTO.command.CommandType;
+import lombok.Getter;
+import lombok.Setter;
+
+import es.ujaen.ahg00048.microservice_lobby.controller.DTO.command.ACommandDTO;
+
+
+@Getter
+@Setter
+public class Select_Deselect_Remove_Piece_CommandDTO extends ACommandDTO {
+    private int pieceId;
+
+
+    public Select_Deselect_Remove_Piece_CommandDTO(CommandType type, int pieceId) {
+        super(type);
+        this.pieceId = pieceId;
+    }
+}

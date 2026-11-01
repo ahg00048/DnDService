@@ -1,0 +1,4 @@
+# Eureka config
+eureka.client.enabled: false
+# RabbitMq
+spring.rabbitmq.virtual-host: "vTest"
