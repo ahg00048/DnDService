@@ -25,10 +25,6 @@ public class LobbyRepository {
         return _template.opsForHash().values(_redisHashKey).stream().map(o -> (Lobby) o).toList();
     }
 
-    public List<Lobby> findAllOpen() {
-        return _template.opsForHash().values(_redisHashKey).stream().map(o -> (Lobby) o).filter(Lobby::isOpen).toList();
-    }
-
     public List<Lobby> findAllByImageId(String imageId) {
         return _template.opsForHash().values(_redisHashKey)
                 .stream()

@@ -1,6 +1,5 @@
 package es.ujaen.ahg00048.microservice_lobby.controller;
 
-import es.ujaen.ahg00048.microservice_lobby.controller.DTO.LobbyReqBodyDTO;
 import es.ujaen.ahg00048.microservice_lobby.entity.Lobby;
 import es.ujaen.ahg00048.microservice_lobby.exception.BoardRegistrationException;
 import es.ujaen.ahg00048.microservice_lobby.exception.InvalidOperationException;
@@ -54,17 +53,12 @@ public class LobbyRestController {
         return ResponseEntity.ok(_lobbyService.MAX_USERS_PER_LOBBY());
     }
 
-    @GetMapping
-    public ResponseEntity<List<LobbyDTO>> getPublicLobbies() {
-        return ResponseEntity.ok(_lobbyService.getPublicLobbies().stream().map(l -> _mapper.dto(l)).toList());
-    }
-
     @PostMapping
     public ResponseEntity<LobbyDTO> createLobby(@AuthenticationPrincipal Jwt auth,
-            @RequestBody LobbyReqBodyDTO reqBody) {
+            @RequestBody String password) {
         try {
             return ResponseEntity.ok(_mapper.dto(_lobbyService.createLobby(auth.getSubject(),
-                    auth.getClaimAsString(CLAIM_USER_NAME), reqBody.open(), reqBody.password())));
+                    auth.getClaimAsString(CLAIM_USER_NAME), password)));
         } catch (LobbyRegistrationException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).build();
         }

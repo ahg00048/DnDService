@@ -49,13 +49,13 @@ public class LobbyServiceTest {
         String user2Name = "user2";
 
         Assertions.assertThrows(ConstraintViolationException.class,
-                () -> _lobbyService.createLobby("", "", false, "secret")); // Create lobby with invalid user id
+                () -> _lobbyService.createLobby("", "", "secret")); // Create lobby with invalid user id
 
         String password = "secret";
-        Lobby lobby = _lobbyService.createLobby(validUserId1, user1Name, false, password); // Create lobby
+        Lobby lobby = _lobbyService.createLobby(validUserId1, user1Name, password); // Create lobby
 
         Assertions.assertThrows(LobbyRegistrationException.class,
-                () -> _lobbyService.createLobby(validUserId1, user1Name, false, "secret")); // Trying to create a lobby
+                () -> _lobbyService.createLobby(validUserId1, user1Name, "secret")); // Trying to create a lobby
                                                                                             // while being in one
 
         Assertions.assertThrows(InvalidOperationException.class,
@@ -86,30 +86,6 @@ public class LobbyServiceTest {
 
     @Test
     @DirtiesContext
-    public void publicLobbies() {
-        String validUserId1 = "random1-id";
-        String user1Name = "user1";
-        String validUserId2 = "random2-id";
-        String user2Name = "user2";
-
-        Lobby lobby = _lobbyService.createLobby(validUserId1, user1Name, false, "secret"); // Create closed lobby
-        String lobbyId1 = lobby.getId();
-
-        Assertions.assertEquals(0, _lobbyService.getPublicLobbies().size()); // Expect empty
-
-        lobby = _lobbyService.createLobby(validUserId2, user2Name, true, "secret"); // Create closed lobby
-        String lobbyId2 = lobby.getId();
-
-        Assertions.assertEquals(1, _lobbyService.getPublicLobbies().size()); // Expect 1
-
-        _lobbyService.leaveLobby(validUserId1, lobbyId1); // leave lobbies
-        _lobbyService.leaveLobby(validUserId2, lobbyId2);
-
-        Assertions.assertEquals(0, _lobbyService.getPublicLobbies().size()); // Expect empty
-    }
-
-    @Test
-    @DirtiesContext
     public void boardGameOperations() {
         String validUserId1 = "random1-id";
         String user1Name = "user1";
@@ -117,7 +93,7 @@ public class LobbyServiceTest {
         String user2Name = "user2";
 
         String password = "secret";
-        Lobby lobby = _lobbyService.createLobby(validUserId1, user1Name, false, password);
+        Lobby lobby = _lobbyService.createLobby(validUserId1, user1Name, password);
         final String lobbyId = lobby.getId();
 
         Assertions.assertThrows(UserRegistrationException.class, () -> _lobbyService.addPiece(validUserId2, lobbyId)); // User
@@ -186,7 +162,7 @@ public class LobbyServiceTest {
         String user2Name = "user2";
 
         String password = "secret";
-        Lobby lobby = _lobbyService.createLobby(validUserId1, user1Name, false, password);
+        Lobby lobby = _lobbyService.createLobby(validUserId1, user1Name, password);
         lobby = _lobbyService.joinLobby(validUserId2, user2Name, lobby.getId(), password);
 
         lobby = _lobbyService.addPiece(validUserId1, lobby.getId());
@@ -246,7 +222,7 @@ public class LobbyServiceTest {
 
         String password = "secret";
 
-        Lobby lobby = _lobbyService.createLobby(validUserId1, user1Name, true, password);
+        Lobby lobby = _lobbyService.createLobby(validUserId1, user1Name, password);
         lobby = _lobbyService.joinLobby(validUserId2, user2Name, lobby.getId(), password);
 
         final String lobbyId = lobby.getId();
@@ -275,7 +251,7 @@ public class LobbyServiceTest {
         } catch (InterruptedException e) {
         }
 
-        lobby = _lobbyService.getPublicLobbies().getFirst();
+        lobby = _lobbyService.getLobbies().getFirst();
         Assertions.assertEquals(LobbyService.MAX_PIECES_PER_BOARDS, lobby.getBoard().getPieces().size());
     }
 }

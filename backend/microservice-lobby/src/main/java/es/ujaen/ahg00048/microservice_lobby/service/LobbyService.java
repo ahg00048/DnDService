@@ -72,14 +72,12 @@ public class LobbyService {
 
     public List<Lobby> getLobbies() { return _lobbiesRep.findAll(); }
 
-    public List<Lobby> getPublicLobbies() { return _lobbiesRep.findAllOpen(); }
-
-    public Lobby createLobby(@NotBlank String userId, @NotBlank String userName, boolean open, @NotNull String password)
+    public Lobby createLobby(@NotBlank String userId, @NotBlank String userName, @NotNull String password)
             throws LobbyRegistrationException {
         if (_lobbiesRep.existByUserIdsContaining(userId))
             throw new LobbyRegistrationException();
 
-        Lobby lobby = new Lobby(userId, userName, open, password, Instant.now().plusSeconds(3600L * LOBBY_TIMEOUT_IN_HOURS));
+        Lobby lobby = new Lobby(userId, userName, password, Instant.now().plusSeconds(3600L * LOBBY_TIMEOUT_IN_HOURS));
 
         lobby = _lobbiesRep.insert(lobby);
 

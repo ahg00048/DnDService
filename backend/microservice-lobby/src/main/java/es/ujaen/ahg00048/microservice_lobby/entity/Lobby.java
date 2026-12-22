@@ -19,7 +19,6 @@ import java.util.List;
 @AllArgsConstructor
 public class Lobby implements Serializable {
     private String id;
-    private boolean open; // public/private lobby
     private String password;
 
     private Board board;
@@ -27,14 +26,13 @@ public class Lobby implements Serializable {
 
     private Instant timeout;
 
-    public Lobby(String lobbyCreatorId, String lobbyCreatorName, boolean open, String password, Instant timeout) {
+    public Lobby(String lobbyCreatorId, String lobbyCreatorName, String password, Instant timeout) {
         id = new ObjectId().toString();
 
         board = new Board();
         playersInfo = new ArrayList<>();
         playersInfo.add(new PlayerInfo(lobbyCreatorId, lobbyCreatorName));
 
-        this.open = open;
         this.password = password;
 
         this.timeout = timeout;
@@ -46,7 +44,7 @@ public class Lobby implements Serializable {
 
         if (playersInfo.contains(playerInfo) || playersInfo.size() >= LobbyService.MAX_USERS_PER_LOBBY)
             throw new UserRegistrationException();
-        if (!password.equals(this.password) && !open)
+        if (!password.equals(this.password))
             throw new InvalidOperationException();
 
         playersInfo.add(playerInfo);

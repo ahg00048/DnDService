@@ -29,7 +29,9 @@ import lombok.Setter;
 
         @JsonSubTypes.Type(value = UpdateBoard_Change_CommandDTO.class, name = "UPDATE_BOARD"),
         @JsonSubTypes.Type(value = UpdateBoard_Image_Scale_CommandDTO.class, name = "UPDATE_BOARD_IMAGE_SCALE"),
-        @JsonSubTypes.Type(value = AddPiece_ClearBoard_CommandDTO.class, name = "UPDATE_BOARD_CLEAR")
+        @JsonSubTypes.Type(value = AddPiece_ClearBoard_CommandDTO.class, name = "UPDATE_BOARD_CLEAR"),
+
+        @JsonSubTypes.Type(value = RollDice_CommandDTO.class, name = "ROLLDICE")
 })
 public abstract class ACommandDTO {
     private CommandType type = CommandType.ADD_PIECE;

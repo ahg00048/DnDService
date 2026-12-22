@@ -25,7 +25,6 @@ import static org.springframework.security.test.web.servlet.request.SecurityMock
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import es.ujaen.ahg00048.microservice_lobby.controller.DTO.LobbyReqBodyDTO;
 import es.ujaen.ahg00048.microservice_lobby.controller.DTO.lobby.LobbyDTO;
 import es.ujaen.ahg00048.microservice_lobby.controller.DTO.lobby.boardGame.BoardDTO;
 import es.ujaen.ahg00048.microservice_lobby.controller.mapper.LobbyMapper;
@@ -37,7 +36,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-@Slf4j
 @ActiveProfiles("test")
 @ContextConfiguration
 @WebAppConfiguration
@@ -89,7 +87,7 @@ public class LobbyRestControllerTest {
             post("/api/v1/lobbies")
             .with(jwt().jwt((jwt -> { jwt.subject(validUserId1); jwt.claim(LobbyRestController.CLAIM_USER_NAME, nameUser1); } )))
             .contentType(MediaType.APPLICATION_JSON)
-            .content(_oMapper.writeValueAsString(new LobbyReqBodyDTO(true, "")))
+            .content(_oMapper.writeValueAsString(""))
         ).andExpect(status().isOk())
         .andReturn();
 
@@ -199,7 +197,7 @@ public class LobbyRestControllerTest {
             post("/api/v1/lobbies")
             .with(jwt().jwt((jwt -> { jwt.subject(validUserId1); jwt.claim(LobbyRestController.CLAIM_USER_NAME, nameUser1); } )))
             .contentType(MediaType.APPLICATION_JSON)
-            .content(_oMapper.writeValueAsString(new LobbyReqBodyDTO(true, "")))
+            .content(_oMapper.writeValueAsString(""))
         ).andExpect(status().isOk())
         .andReturn();
 
@@ -210,7 +208,7 @@ public class LobbyRestControllerTest {
             post("/api/v1/lobbies")
             .with(jwt().jwt((jwt -> { jwt.subject(validUserId1); jwt.claim(LobbyRestController.CLAIM_USER_NAME, nameUser1); } )))
             .contentType(MediaType.APPLICATION_JSON)
-            .content(_oMapper.writeValueAsString(new LobbyReqBodyDTO(true, password)))
+            .content(_oMapper.writeValueAsString(password))
         ).andExpect(status().isConflict());
 
         // Join lobby
