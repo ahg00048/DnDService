@@ -2,7 +2,7 @@ services:
   redis_container: 
     image: redis:latest
     container_name: redis-container
-    restart: always
+    restart: unless-stopped
     network_mode: "service:localhost"
 
 
@@ -12,7 +12,7 @@ services:
     volumes:
       - ./imageConfigs/mongo/init.sh:/etc/mongo/custom_init.sh
       - ./imageConfigs/mongo/createUser.js:/createUser.js
-    restart: always
+    restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: admin
@@ -33,7 +33,7 @@ services:
     volumes:
     - ./imageConfigs/rabbitMQ/rabbitmq.conf:/etc/rabbitmq/rabbitmq.conf:ro
     - ./imageConfigs/rabbitMQ/definitions.json:/etc/rabbitmq/definitions.json:ro
-    restart: always
+    restart: unless-stopped
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
@@ -47,7 +47,7 @@ services:
     container_name: keycloak-container
     volumes:
       - ./imageConfigs/keycloak/import:/opt/keycloak/data/import
-    restart: always
+    restart: unless-stopped
     environment:       
       KEYCLOAK_IMPORT: /opt/keycloak/data/import/realm-export.json
       KC_BOOTSTRAP_ADMIN_USERNAME: admin
@@ -59,7 +59,7 @@ services:
   minio_container:
     image: quay.io/minio/aistor/minio:latest
     container_name: minio-container
-    restart: always
+    restart: unless-stopped
     volumes:
         - ./imageConfigs/minIO/minio.license:/minio.license:ro
     command: server /data --license /minio.license
@@ -69,6 +69,7 @@ services:
 
   localhost:
     image: alpine:latest
+    restart: unless-stopped
     command: sleep infinity
     ports:
     # Keycloak port
@@ -98,40 +99,40 @@ services:
   registry_service_container:
     build: ./registry-service
     container_name: registry-service-container
-    restart: always
+    restart: unless-stopped
     network_mode: "service:localhost"
 
 
   api_gateway_container:
     build: ./api-gateway
     container_name: api-gateway-container
-    restart: always
+    restart: unless-stopped
     network_mode: "service:localhost"
 
 
   microservice_charactersheet_container:
     build: ./microservice-characterSheet
     container_name: microservice-charactersheet-container
-    restart: always
+    restart: unless-stopped
     network_mode: "service:localhost"
 
 
   microservice_image_container:
     build: ./microservice-image
     container_name: microservice-image-container
-    restart: always
+    restart: unless-stopped
     network_mode: "service:localhost"
 
 
   microservice_user_container:
     build: ./microservice-user
     container_name: microservice-user-container
-    restart: always
+    restart: unless-stopped
     network_mode: "service:localhost"
 
 
   microservice_lobby_container:
     build: ./microservice-lobby
     container_name: microservice-lobby-container
-    restart: always
+    restart: unless-stopped
     network_mode: "service:localhost"

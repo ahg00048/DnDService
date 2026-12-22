@@ -64,6 +64,12 @@ public class LobbyService {
 
     /// Lobbies logic -----------------------------------------------------------------------------------------------------------
 
+    public boolean isUserInLobby(@NotBlank String id, @NotBlank String userId) {
+        Optional<Lobby> lobby = _lobbiesRep.findById(id);
+
+        return lobby.map(value -> value.contains(userId)).orElse(false);
+    }
+
     public List<Lobby> getLobbies() { return _lobbiesRep.findAll(); }
 
     public List<Lobby> getPublicLobbies() { return _lobbiesRep.findAllOpen(); }
