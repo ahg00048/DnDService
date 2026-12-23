@@ -8,16 +8,16 @@ services:
 
 
   mongodb_container:
-    image: mongo:latest
+    image: mongo:8.2-noble
     container_name: mongo-container
     volumes:
-      - ./imageConfigs/mongo/init.sh:/etc/mongo/custom_init.sh
+      - ./imageConfigs/mongo/init.sh:/etc/mongo/init.sh
       - ./imageConfigs/mongo/createUser.js:/createUser.js
     restart: unless-stopped
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: admin
-    entrypoint: /etc/mongo/custom_init.sh
+    entrypoint: /etc/mongo/init.sh
     healthcheck:
       test: echo "try { rs.status() } catch (err) { rs.initiate({_id:'rs0', members:[{_id:0,host:'localhost:27017'}]}) }" | mongosh --port 27017 --quiet
       interval: 5s

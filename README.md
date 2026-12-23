@@ -76,13 +76,13 @@ En este microservicio se ha utilizado una estrategía de bloqueo optimísta para
 Con el objeto de poder instalar la aplicación sin necesidad de manejar y manipular las dependencias necesarias de manera mánual, se ha creado un archivo de configuración para docker compose que ofrece la instalación completa de la app a través del siguiente comando (se supone que se encuentra en el directorio raíz del repositorio): 
 
 ```
-docker compese -f ./backend/entire-config-compose.yml up
+docker compose -f ./entire-config-compose.yml up
 ```
 
 Como otra también para solo los servicios de terceros en los que depende la aplicación (mongodb, redis, minIO, rabbitMQ, keycloak).
 
 ```
-docker compese -f ./backend/partial-config-compose.yml up
+docker compose -f ./partial-config-compose.yml up
 ```
 
 Antes de poder ejecutar estos comandos es necesario la aportación de una licencia gratuita de AiStor MinIO, accesible en su [página](https://www.min.io/pricing) , que tendra que ser colocada en el siguiente directorio **./backend/imageConfigs/minIO**, con el nombre de archivo **minio.license**.

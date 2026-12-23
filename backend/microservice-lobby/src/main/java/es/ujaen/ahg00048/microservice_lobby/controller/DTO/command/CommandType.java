@@ -14,6 +14,4 @@ public enum CommandType {
     UPDATE_BOARD,
     UPDATE_BOARD_IMAGE_SCALE,
     UPDATE_BOARD_CLEAR,
-
-    ROLL_DICE
 }

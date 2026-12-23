@@ -2,7 +2,6 @@ package es.ujaen.ahg00048.microservice_lobby.controller;
 
 
 import jakarta.annotation.PostConstruct;
-import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -83,18 +82,20 @@ public class LobbyRestControllerTest {
         String validUserId2 = "random2-id";
         String nameUser2 = "user2";
 
+        String password = "secret";
+
         MvcResult result = _mvc.perform(
             post("/api/v1/lobbies")
             .with(jwt().jwt((jwt -> { jwt.subject(validUserId1); jwt.claim(LobbyRestController.CLAIM_USER_NAME, nameUser1); } )))
             .contentType(MediaType.APPLICATION_JSON)
-            .content(_oMapper.writeValueAsString(""))
+            .content(password)
         ).andExpect(status().isOk())
         .andReturn();
 
         LobbyDTO lobbyDTO = _oMapper.readValue(result.getResponse().getContentAsString(), LobbyDTO.class);
 
         result = _mvc.perform(
-            get("/api/v1/lobbies/" + lobbyDTO.id() + "?password=")
+            get("/api/v1/lobbies/" + lobbyDTO.id() + "?password=" + password)
             .with(jwt().jwt((jwt -> { jwt.subject(validUserId2); jwt.claim(LobbyRestController.CLAIM_USER_NAME, nameUser2); } )))
         ).andExpect(status().isOk())
         .andReturn();
@@ -197,7 +198,7 @@ public class LobbyRestControllerTest {
             post("/api/v1/lobbies")
             .with(jwt().jwt((jwt -> { jwt.subject(validUserId1); jwt.claim(LobbyRestController.CLAIM_USER_NAME, nameUser1); } )))
             .contentType(MediaType.APPLICATION_JSON)
-            .content(_oMapper.writeValueAsString(""))
+            .content(password)
         ).andExpect(status().isOk())
         .andReturn();
 
@@ -208,7 +209,7 @@ public class LobbyRestControllerTest {
             post("/api/v1/lobbies")
             .with(jwt().jwt((jwt -> { jwt.subject(validUserId1); jwt.claim(LobbyRestController.CLAIM_USER_NAME, nameUser1); } )))
             .contentType(MediaType.APPLICATION_JSON)
-            .content(_oMapper.writeValueAsString(password))
+            .content(password)
         ).andExpect(status().isConflict());
 
         // Join lobby
